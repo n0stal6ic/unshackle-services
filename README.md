@@ -13,6 +13,22 @@ remote_services:
     api_key: "free"
     server_cdm: false
 ```
+or
+```bash
+remote_services:
+  ca:
+    url: https://services-ca.unshackle.dev
+    api_key: "Get API Key on Unshackle Discord"
+    server_cdm: true
+  eu:
+    url: https://services-eu.unshackle.dev
+    api_key: "Get API Key on Unshackle Discord"
+    server_cdm: true
+#  unshackle:
+#    url: https://services.unshackle.dev
+#    api_key: "Get API Key on Unshackle Discord"
+#    server_cdm: true
+```
 into ``\unshackle\unshackle\unshackle.yaml``
 
 ### 2. Verify Services:

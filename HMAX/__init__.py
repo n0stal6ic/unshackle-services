@@ -659,8 +659,11 @@ class HMAX(Service):
     def get_playready_license(self, *, challenge: bytes, title: Title_T, track: AnyTrack) -> Optional[bytes]:
         if not self.pr_license_url:
             return None
+        url = self.pr_license_url
+        if "?" not in url and self.wv_license_url and "?" in self.wv_license_url:
+            url += "?" + self.wv_license_url.split("?", 1)[1]
         response = self.session.post(
-            url=self.pr_license_url,
+            url=url,
             data=challenge.decode("utf-8") if isinstance(challenge, bytes) else str(challenge),
             headers={
                 "Content-Type": "text/xml; charset=utf-8",
